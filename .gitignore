@@ -1,2 +1,5 @@
-*.in
-.xml
+/*.in
+/*.pkg.tar.zst
+/code*.tar.gz
+/pkg/
+/src/
