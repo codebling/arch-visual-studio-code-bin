@@ -9,7 +9,6 @@ arch=('x86_64' 'aarch64' 'armv7h')
 url="https://code.visualstudio.com/"
 license=('custom: commercial')
 provides=('code' 'vscode')
-conflicts=('code')
 # Upstream has signature verification for extensions and stripping breaks it
 # See https://github.com/microsoft/vscode/issues/223455#issuecomment-2610001754
 options=(!strip)
@@ -42,7 +41,7 @@ _set_meta_info() {
   sed 's/@@NAME_LONG@@/Visual Studio Code/g' "$1" |\
   sed 's/@@NAME_SHORT@@/Code/g' |\
   sed 's/@@NAME@@/code/g' |\
-  sed 's#@@EXEC@@#/usr/bin/code#g' |\
+  sed 's#@@EXEC@@#/usr/bin/vscode#g' |\
   sed 's/@@ICON@@/visual-studio-code/g' |\
   sed 's/@@URLPROTOCOL@@/vscode/g'
 }
@@ -70,14 +69,14 @@ package() {
 
   install -m644 "${srcdir}/$(_pkg)/resources/app/LICENSE.rtf" "${pkgdir}/usr/share/licenses/${_pkgname}/LICENSE.rtf"
   install -m644 "${srcdir}/$(_pkg)/resources/app/resources/linux/code.png" "${pkgdir}/usr/share/pixmaps/${_pkgname}.png"
-  install -m644 "${srcdir}/code.desktop" "${pkgdir}/usr/share/applications/code.desktop"
-  install -m644 "${srcdir}/code-url-handler.desktop" "${pkgdir}/usr/share/applications/code-url-handler.desktop"
+  install -m644 "${srcdir}/code.desktop" "${pkgdir}/usr/share/applications/vscode.desktop"
+  install -m644 "${srcdir}/code-url-handler.desktop" "${pkgdir}/usr/share/applications/vscode-url-handler.desktop"
   install -m644 "${srcdir}/code-workspace.xml" "${pkgdir}/usr/share/mime/packages/${pkgname}-workspace.xml"
-  install -Dm 644 "${srcdir}/$(_pkg)/resources/completions/bash/code" "${pkgdir}/usr/share/bash-completion/completions/code"
-  install -Dm 644 "${srcdir}/$(_pkg)/resources/completions/zsh/_code" "${pkgdir}/usr/share/zsh/site-functions/_code"
+  install -Dm 644 "${srcdir}/$(_pkg)/resources/completions/bash/code" "${pkgdir}/usr/share/bash-completion/completions/vscode"
+  install -Dm 644 "${srcdir}/$(_pkg)/resources/completions/zsh/_code" "${pkgdir}/usr/share/zsh/site-functions/_vscode"
 
   cp -r "${srcdir}/$(_pkg)/"* "${pkgdir}/opt/${_pkgname}"
 
   # Launcher
-	install -m755 "${srcdir}/${_pkgname}-bin.sh" "${pkgdir}/usr/bin/code"
+	install -m755 "${srcdir}/${_pkgname}-bin.sh" "${pkgdir}/usr/bin/vscode"
 }
